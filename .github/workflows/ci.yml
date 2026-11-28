@@ -1,0 +1,16 @@
+name: Platform CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - feature
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    uses: MinhTuanEE76/mini-shi-ci/.github/workflows/reusable-c-build.yml@main
