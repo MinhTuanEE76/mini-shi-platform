@@ -14,3 +14,5 @@ EngineState_t Engine_GetState(int rpm)
 
     return ENGINE_RUNNING;
 }
+
+THIS_IS_AN_INVALID_C_STATEMENT;
