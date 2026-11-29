@@ -1,3 +1,4 @@
+
 name: Platform CI
 
 on:
@@ -5,7 +6,7 @@ on:
     branches:
       - main
       - develop
-      - feature
+      - "feature/**"
 
   pull_request:
     branches:
@@ -13,4 +14,25 @@ on:
 
 jobs:
   build:
+    name: Build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/')
     uses: MinhTuanEE76/mini-shi-ci/.github/workflows/reusable-c-build.yml@main
+
+  build_and_test:
+    name: Build and Test
+    if: |
+      (github.event_name == 'push' &&
+       (github.ref == 'refs/heads/main' ||
+        github.ref == 'refs/heads/develop')) ||
+      github.event_name == 'pull_request'
+    uses: MinhTuanEE76/mini-shi-ci/.github/workflows/reusable-c-build.yml@main
+
+  unit_test:
+    name: Unit Test
+    needs: build_and_test
+    uses: MinhTuanEE76/mini-shi-ci/.github/workflows/reusable-c-test.yml@main
+    if: |
+      (github.event_name == 'push' &&
+       (github.ref == 'refs/heads/main' ||
+        github.ref == 'refs/heads/develop')) ||
+      github.event_name == 'pull_request'
