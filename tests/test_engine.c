@@ -51,6 +51,7 @@ int main(void)
     }
 
     printf("Failed tests: %d\n", failed);
+    printf("CI pipeline finished\r\n");
 
     return failed;
 }
