@@ -15,3 +15,4 @@ EngineState_t Engine_GetState(int rpm)
     return ENGINE_RUNNING;
 }
 
+This is error syntax C language to test failed build
